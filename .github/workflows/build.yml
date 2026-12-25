@@ -22,14 +22,56 @@ jobs:
         with:
           gradle-version: current
 
-      - name: Build Mod JAR
-        run: gradle build
-
-      - name: Upload Ready JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: PhantomClient-26.3-Fabric-JAR
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-          if-no-files-found: error
+      - name: Inspect MC 26.3 API
+        run: |
+          cat << 'EOF' > inspect.gradle
+          import java.util.zip.ZipFile
+          allprojects {
+            afterEvaluate {
+              tasks.register("inspectApi") {
+                doLast {
+                  def cpFiles = configurations.compileClasspath.files
+                  def cp = cpFiles.collect { it.absolutePath }.join(File.pathSeparator)
+                  def extra = []
+                  cpFiles.each { f ->
+                    if (f.name.endsWith(".jar")) {
+                      try {
+                        def zf = new ZipFile(f)
+                        zf.entries().each { e ->
+                          if (!e.name.contains('$')) {
+                            if (e.name =~ /GuiGraphics.*\.class$/ || e.name =~ /(SwingAnimation|ContainerInput|ClickType|KeyBindingHelper|KeyMappingHelper)\.class$/) {
+                              extra << e.name.replace('/', '.').replace('.class', '')
+                            }
+                          }
+                        }
+                        zf.close()
+                      } catch (Exception ignored) {}
+                    }
+                  }
+                  def classes = [
+                    "net.minecraft.client.Minecraft",
+                    "net.minecraft.client.gui.screens.Screen",
+                    "net.minecraft.client.gui.Gui",
+                    "net.minecraft.client.Options",
+                    "net.minecraft.client.player.LocalPlayer",
+                    "net.minecraft.client.multiplayer.MultiPlayerGameMode",
+                    "net.minecraft.world.entity.LivingEntity",
+                    "com.mojang.blaze3d.platform.InputConstants"
+                  ] + extra.unique()
+                  classes.each { cls ->
+                    println "=== " + cls + " ==="
+                    boolean isSmallExtra = (cls in extra) && !cls.contains("GuiGraphics")
+                    def p = new ProcessBuilder("javap", "-p", "-cp", cp, cls).redirectErrorStream(true).start()
+                    p.inputStream.eachLine { line ->
+                      if (isSmallExtra || line =~ /screen|Screen|render|Render|extract|Extract|hide|Hide|swing|Swing|Click|click|Container|Message|message|Delay|delay|isKeyDown|mouse|Mouse|keyPress|Key|Window|window|fill\(|String\(|text\(|Text\(|draw/) {
+                        println line
+                      }
+                    }
+                    p.waitFor()
+                  }
+                }
+              }
+            }
+          }
+          EOF
+          gradle -I inspect.gradle inspectApi --console=plain
