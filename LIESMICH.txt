@@ -1,0 +1,43 @@
+============================================================
+  PHANTOMCLIENT v1.0 — CLOUD BUILD (Minecraft 26.3 Fabric)
+============================================================
+
+DER EINFACHSTE WEG ZUR FERTIGEN .JAR (OHNE JAVA/GRADLE ZU INSTALLIEREN):
+
+1. Entpacke diese ZIP-Datei auf deinem PC.
+   Oeffne den Ordner 'PhantomClient-26.3' — darin siehst du u. a.
+   '.github', 'src', 'build.gradle', 'gradle.properties' usw.
+
+2. Gehe auf https://github.com/new (kostenloser Account reicht):
+   - Repository-Name eingeben (z. B. 'phantomclient')
+   - Auf 'Private' stellen (damit es nur du siehst)
+   - Klicke 'Create repository'.
+
+3. Klicke auf der naechsten Seite auf den blauen Link:
+   'uploading an existing file'
+   - Markiere ALLE Dateien & Ordner IM Ordner 'PhantomClient-26.3'
+     (Strg + A, wichtig: inklusive dem Ordner '.github'!)
+   - Ziehe sie ins Browser-Fenster und klicke unten auf 'Commit changes'.
+
+4. Klicke oben im Repo auf den Tab 'Actions':
+   - Der Workflow 'Build PhantomClient JAR' laeuft automatisch (~60 Sek.).
+   - Sobald ein gruener Haken erscheint, klicke auf den Lauf.
+   - Unten unter 'Artifacts' klickst du auf 'PhantomClient-26.3-Fabric-JAR'.
+   - In dieser heruntergeladenen ZIP liegt deine fertige .jar!
+
+5. Fertige .jar + Fabric API (26.3) in deinen 'mods'-Ordner ziehen -> fertig!
+
+STEUERUNG IM SPIEL:
+- RECHTS-SHIFT : ClickGUI-Menue oeffnen / schliessen
+- Linksklick   : Modul an / aus
+- Rechtsklick  : Modul-Einstellung aendern (Modus / Delay / Jitter / HP)
+- ENDE (End)   : PANIC-MODE -> sofort alle Module & HUD aus!
+
+HINWEIS ZU ANTI-CHEATS:
+- [SAFE]  Fullbright, Entity ESP, NoWeather, HUD -> 0 Server-Pakete.
+- [GHOST] AutoSprint, SafeWalk, FastPlace, TriggerBot -> auf strengen
+          Anti-Cheat-Servern vorsichtig nutzen.
+- [RISKY] AutoTotem, JumpCrit Assist -> hohes Bann-Risiko auf strengen
+          Anti-Cheats (GrimAC/Polar/Vulcan).
+
+(Optional: Falls du lokal kompilieren willst, liegt 'build.bat' auch weiterhin bei.)

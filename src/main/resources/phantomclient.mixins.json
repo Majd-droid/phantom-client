@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.phantomclient.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "EntityGlowMixin",
+    "GuiHudMixin",
+    "MinecraftAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

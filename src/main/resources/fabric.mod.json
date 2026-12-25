@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "phantomclient",
+  "version": "${version}",
+  "name": "PhantomClient Utility Menu",
+  "description": "Client-seitiges ClickGUI-Menü für Minecraft 26.3 (Fabric) mit Safe-Visuals, Ghost-Stealth-Modulen, Anti-Cheat-Risikostufen & Panic-Key.",
+  "authors": [
+    "PhantomClient"
+  ],
+  "license": "MIT",
+  "icon": "assets/phantomclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.phantomclient.PhantomClient"
+    ]
+  },
+  "mixins": [
+    "phantomclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*",
+    "minecraft": ">=26.3",
+    "java": ">=25"
+  }
+}
